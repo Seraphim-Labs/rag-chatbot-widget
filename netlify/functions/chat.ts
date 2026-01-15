@@ -152,7 +152,7 @@ export default async function handler(req: Request, context: Context) {
         "X-Title": "RAG Chatbot Widget",
       },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL || "anthropic/claude-3.5-sonnet",
+        model: process.env.OPENROUTER_MODEL || "google/gemini-2.0-flash-001",
         max_tokens: config.maxTokens,
         messages,
       }),
