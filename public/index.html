@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Chatbot Widget</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+      min-height: 100vh;
+      color: white;
+    }
+
+    .hero {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #818cf8, #c4b5fd, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #a5b4fc;
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    .feature h3 {
+      color: #c4b5fd;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feature p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .demo-section {
+      background: rgba(0,0,0,0.2);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .demo-section h2 {
+      margin-bottom: 1rem;
+      color: #e0e7ff;
+    }
+
+    .demo-section p {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>RAG Chatbot Widget</h1>
+    <p class="subtitle">
+      A customizable AI chatbot with RAG capabilities. Upload your documents,
+      configure the bot's personality in natural language, and embed it anywhere.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <h3>
+          <svg width="20" height="20" fill="#c4b5fd" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          RAG-Powered
+        </h3>
+        <p>Upload documents and the chatbot retrieves relevant context for accurate answers.</p>
+      </div>
+
+      <div class="feature">
+        <h3>
+          <svg width="20" height="20" fill="#c4b5fd" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          Natural Language Config
+        </h3>
+        <p>Describe how your bot should behave in plain English - no prompt engineering needed.</p>
+      </div>
+
+      <div class="feature">
+        <h3>
+          <svg width="20" height="20" fill="#c4b5fd" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          Easy Embed
+        </h3>
+        <p>Single script tag to add the chat widget to any website. Works everywhere.</p>
+      </div>
+
+      <div class="feature">
+        <h3>
+          <svg width="20" height="20" fill="#c4b5fd" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg>
+          Customizable
+        </h3>
+        <p>Change colors, messages, and behavior. Brand it to match your website.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a href="/admin" class="btn btn-primary">Open Admin Dashboard</a>
+      <a href="https://github.com" class="btn btn-secondary">View Documentation</a>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Try the Demo</h2>
+    <p>Click the chat button in the bottom right corner to test the widget.</p>
+  </div>
+
+  <footer>
+    <p>Powered by Claude AI from Anthropic</p>
+  </footer>
+
+  <!-- Demo widget -->
+  <script src="/widget.js" data-bot-id="default"></script>
+</body>
+</html>
